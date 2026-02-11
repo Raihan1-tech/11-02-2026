@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+#output{
+    margin-top:20px;
+    padding:10px;
+    border-radius:5px;
+    border:1px solid #261bc6;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Student Registration Form</h1>
+
+<form id="registrationForm">
+<p>
+<label>Full Name:</label>
+<input type="text" id="fullName" placeholder="your name">
+</p>
+<p id="fullNameFeedback"></p>
+
+<p>
+<label>Gender:</label>
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female
+</p>
+<p id="genderFeedback"></p>
+
+<p>
+<label>School Level:</label>
+<input type="radio" name="schoolLevel" value="Kindergarten"> Kindergarten
+<input type="radio" name="schoolLevel" value="Elementary"> Elementary
+<input type="radio" name="schoolLevel" value="Junior High"> Junior High
+<input type="radio" name="schoolLevel" value="Senior High"> Senior High
+</p>
+<p id="schoolLevelFeedback"></p>
+
+<p>
+<label>School Name:</label>
+<input type="text" id="schoolName" placeholder="your school name">
+</p>
+<p id="schoolNameFeedback"></p>
+
+<p>
+<label>Full Address:</label>
+<textarea id="address" placeholder="where is your home?"></textarea>
+</p>
+<p id="addressFeedback"></p>
+
+<p>
+<label>Parent's Name:</label>
+<input type="text" id="parentName" placeholder="your parent name?">
+</p>
+<p id="parentNameFeedback"></p>
+
+<p>
+<label>Phone Number:</label>
+<input type="number" id="phoneNumber" placeholder="08***********">
+</p>
+<p id="phoneNumberFeedback"></p>
+
+<p>
+<label>Tutoring Schedule:</label>
+<input type="time" id="schedule">
+</p>
+<p id="scheduleFeedback"></p>
+
+<p>
+<label>Select Tutoring Program:</label>
+<input type="checkbox" class="program" value="Mathematics"> Mathematics
+<input type="checkbox" class="program" value="English"> English
+<input type="checkbox" class="program" value="Dance"> Traditional Dance
+<input type="checkbox" class="program" value="School Subject"> School Subjects
+</p>
+<p id="programFeedback"></p>
+
+<p>
+<button type="submit">Submit</button>
+<button type="reset">Cancel</button>
+</p>
+</form>
+
+<p id="feedback"></p>
+<div id="output"></div>
+
+<script>
+
+const form = document.getElementById('registrationForm');
+const output = document.getElementById('output');
+
+form.addEventListener('submit', function(event){
+    event.preventDefault();
+    validateForm();
+});
+
+function showError(id,message){
+    const eventlistener=document.getElementById(id);
+    eventlistener.innerText=message;
+    eventlistener.style.color='red';
+}
+
+function showSuccess(id,message){
+    const eventlistener=document.getElementById(id);
+    eventlistener.innerText=message;
+    eventlistener.style.color='green';
+}
+
+function validateForm(){
+
+let hasError=false;
+
+const fullName=document.getElementById('fullName').value.trim();
+const schoolName=document.getElementById('schoolName').value.trim();
+const address=document.getElementById('address').value.trim();
+const parentName=document.getElementById('parentName').value.trim();
+const phoneNumber=document.getElementById('phoneNumber').value.trim();
+const schedule=document.getElementById('schedule').value;
+
+const gender=document.querySelector('input[name="gender"]:checked');
+const schoolLevel=document.querySelector('input[name="schoolLevel"]:checked');
+const programs=document.querySelectorAll('.program:checked');
+
+output.innerHTML="";
+
+if(fullName===''){showError('fullNameFeedback','Full Name is required');hasError=true;}
+else{showSuccess('fullNameFeedback','');}
+
+if(schoolName===''){showError('schoolNameFeedback','School Name is required');hasError=true;}
+else{showSuccess('schoolNameFeedback','');}
+
+if(address===''){showError('addressFeedback','Address is required');hasError=true;}
+else{showSuccess('addressFeedback','');}
+
+if(parentName===''){showError('parentNameFeedback','Parent Name is required');hasError=true;}
+else{showSuccess('parentNameFeedback','');}
+
+if(phoneNumber===''){showError('phoneNumberFeedback','Phone Number is required');hasError=true;}
+else{showSuccess('phoneNumberFeedback','');}
+
+if(schedule===''){showError('scheduleFeedback','Schedule is required');hasError=true;}
+else{showSuccess('scheduleFeedback','');}
+
+if(!gender){showError('genderFeedback','Please select a gender');hasError=true;}
+else{showSuccess('genderFeedback','');}
+
+if(!schoolLevel){showError('schoolLevelFeedback','Please select school level');hasError=true;}
+else{showSuccess('schoolLevelFeedback','');}
+
+if(programs.length===0){showError('programFeedback','Select at least one program');hasError=true;}
+else{showSuccess('programFeedback','');}
+
+if(!hasError){
+
+output.innerHTML=`
+<h3>Registration Successful!</h3>
+<p><strong>Student Name:</strong> ${fullName}</p>
+<p><strong>School Name:</strong> ${schoolName}</p>
+<p><strong>Address:</strong> ${address}</p>
+<p><strong>Parent Name:</strong> ${parentName}</p>
+<p><strong>Phone Number:</strong> ${phoneNumber}</p>
+<p><strong>Schedule:</strong> ${schedule}</p>
+<p><strong>Gender:</strong> ${gender.value}</p>
+<p><strong>School Level:</strong> ${schoolLevel.value}</p>
+<p><strong>Programs:</strong> ${Array.from(programs).map(cb=>cb.value).join(', ')}</p>
+`;
+
+showSuccess('feedback','Registration completed successfully!');
+}
+
+}
+</script>
+
+</body>
+</html>
